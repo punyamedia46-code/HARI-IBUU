@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Ibu, Selamanya ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:#10090c; color:white; font-family:'Poppins',sans-serif; overflow-x:hidden; }
+.glow { position:fixed; width:180px; height:180px; border-radius:50%; background:#d68d9a; filter:blur(100px); opacity:.15; top:30%; left:10%; pointer-events:none; z-index:0; animation:moveGlow 12s ease-in-out infinite alternate; }
+@keyframes moveGlow { to { transform:translate(65vw,30vh); } }
+.hero { min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:30px; background:linear-gradient(rgba(12,5,8,.78),rgba(12,5,8,.94)), url('https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1600'); background-size:cover; background-position:center; animation:opening 3s ease; position:relative; z-index:1; }
+@keyframes opening { from { opacity:0; filter:brightness(0); } to { opacity:1; filter:brightness(1); } }
+.content { max-width:800px; animation:fadeIn 3s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.small { color:#d9a7a7; letter-spacing:5px; font-size:12px; margin-bottom:30px; }
+h1 { font-family:'Playfair Display',serif; font-size:clamp(42px,8vw,85px); line-height:1.2; color:#f5d6d6; }
+h1 span { font-style:italic; color:#c98787; }
+.line { width:80px; height:1px; background:#c98787; margin:35px auto; }
+.hero p { color:#e3cccc; font-size:14px; line-height:2.2; font-weight:300; }
+button { margin-top:35px; padding:15px 30px; border:1px solid #c98787; background:transparent; color:#f5d6d6; letter-spacing:2px; cursor:pointer; transition:.4s; font-family:inherit; }
+button:hover { background:#c98787; color:#10090c; }
+section { padding:100px 25px; text-align:center; position:relative; z-index:1; }
+.section-title { font-family:'Playfair Display',serif; color:#e8bcbc; font-size:clamp(28px,5vw,42px); margin-bottom:35px; }
+.poem { max-width:750px; margin:auto; color:#d9c7c7; line-height:2.3; font-size:14px; }
+.poem p { margin-bottom:25px; }
+.highlight { color:#e9a9a9; font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(20px,4vw,27px); margin:50px 0; line-height:1.8; }
+.reveal { opacity:0; transform:translateY(50px); transition:opacity 1.2s ease, transform 1.2s ease; }
+.reveal.active { opacity:1; transform:translateY(0); }
+.letter { background:#1c1015; border-top:1px solid #40242d; border-bottom:1px solid #40242d; }
+.signature { font-family:'Playfair Display',serif; font-size:28px; font-style:italic; color:#d99c9c; margin-top:35px; }
+.photo-frame { overflow:hidden; border:1px solid #a36b78; max-width:550px; margin:45px auto; box-shadow:0 0 30px #a36b7820; }
+.photo-frame img { width:100%; display:block; transition:transform 8s ease; }
+.photo-frame:hover img { transform:scale(1.1); }
+.petals { position:fixed; top:-30px; color:#d68d9a; animation:fall linear infinite; pointer-events:none; z-index:10; }
+@keyframes fall { to { transform:translateY(110vh) rotate(360deg); opacity:0; } }
+.heart { position:fixed; bottom:-30px; color:#d88c9e; pointer-events:none; z-index:10; animation:heartFloat 8s linear forwards; }
+@keyframes heartFloat { 0% { opacity:0; transform:translateY(0) scale(.5); } 20% { opacity:.8; } 100% { opacity:0; transform:translateY(-110vh) scale(1.5) rotate(30deg); } }
+.ending { min-height:85vh; display:flex; justify-content:center; align-items:center; flex-direction:column; background:radial-gradient(circle,#351c27,#10090c 70%); }
+.ending h2 { font-family:'Playfair Display',serif; font-size:clamp(30px,6vw,60px); color:#f2caca; animation:endingGlow 3s infinite alternate; max-width:850px; line-height:1.4; }
+@keyframes endingGlow { from { text-shadow:0 0 5px #a36b78; } to { text-shadow:0 0 35px #e9a9b9; } }
+.music { position:fixed; bottom:20px; right:20px; z-index:20; background:#321c25; border:1px solid #9e6978; border-radius:30px; padding:12px 18px; color:#f5d6d6; font-size:11px; margin:0; letter-spacing:1px; }
+footer { padding:60px 20px; text-align:center; color:#a88c92; font-size:11px; letter-spacing:2px; line-height:2; position:relative; z-index:1; }
+@media(max-width:600px) { section { padding:75px 22px; } .small { letter-spacing:3px; } .poem { font-size:13px; } .music { bottom:12px; right:12px; } }
+.envelope-screen { position:fixed; inset:0; z-index:100; background:radial-gradient(circle,#351b27,#10090c 75%); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:20px; transition:opacity 1.5s ease, visibility 1.5s ease; }
+.envelope-screen.hide { opacity:0; visibility:hidden; pointer-events:none; }
+.envelope-intro, .envelope-instruction { color:#e7c4cc; font-size:12px; letter-spacing:2px; line-height:2; transition:opacity .6s; }
+.envelope-intro { margin-bottom:65px; }
+.envelope-instruction { margin-top:45px; }
+.opening .envelope-intro, .opening .envelope-instruction { opacity:0; }
+.envelope { position:relative; width:min(340px,85vw); height:210px; cursor:pointer; perspective:1000px; filter:drop-shadow(0 15px 25px #0008); animation:envelopeFloat 3s ease-in-out infinite; transition:transform 1.3s ease .5s; }
+.envelope.open { animation:none; transform:translateY(70px); }
+.envelope-body { position:absolute; inset:0; z-index:3; background:#9c5266; border-radius:5px; overflow:hidden; }
+.envelope-body::before, .envelope-body::after { content:""; position:absolute; inset:0; }
+.envelope-body::before { background:linear-gradient(140deg,#c37a8c,#773347); clip-path:polygon(0 0,50% 60%,100% 0); }
+.envelope-body::after { background:#a85e73; clip-path:polygon(0 100%,50% 42%,100% 100%); }
+.envelope-flap { position:absolute; top:0; left:0; width:100%; height:110px; background:#c17b8e; clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; z-index:5; transition:transform 1s ease, z-index 0s .5s; }
+.envelope-heart { position:absolute; z-index:7; top:88px; left:50%; transform:translateX(-50%); color:#f8d9df; font-size:34px; transition:opacity .3s; }
+.envelope-letter { position:absolute; width:88%; height:190px; left:6%; top:10px; z-index:2; background:#f7e9dc; color:#633b46; border-radius:4px; padding:18px 14px; font-family:'Playfair Display',serif; transition:transform 1.3s ease .8s; }
+.envelope-letter h3 { font-size:22px; font-style:italic; }
+.envelope-letter p { font-size:11px; margin-top:8px; }
+.envelope.open .envelope-flap { transform:rotateX(180deg); z-index:1; }
+.envelope.open .envelope-letter { transform:translateY(-160px); }
+.envelope.open .envelope-heart { opacity:0; }
+@keyframes envelopeFloat { 50% { transform:translateY(-12px); } }
+body.locked { overflow:hidden; }
+.locked .hero, .locked .content { animation:none; opacity:0; }
+@media (prefers-reduced-motion:reduce) { .envelope { animation:none; } }
+</style>
+</head>
+<body class="locked">
+<div class="envelope-screen" id="envelopeScreen">
+    <div class="envelope-intro">SEBUAH SURAT KECIL UNTUK SESEORANG YANG ISTIMEWA<br>Ada sesuatu yang selama ini ingin aku sampaikan...</div>
+    <div class="envelope" id="envelope" role="button" tabindex="0" onclick="openEnvelope()" onkeydown="if(event.key==='Enter')openEnvelope()">
+        <div class="envelope-letter">
+            <h3>Untuk Ibu...</h3>
+            <p>Ada ribuan kata yang ingin kusampaikan, tetapi tak pernah cukup untuk menggambarkan betapa berharganya dirimu.</p>
+            <p>Dengan segenap cinta ❤️</p>
+        </div>
+        <div class="envelope-body"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-heart">♥</div>
+    </div>
+    <div class="envelope-instruction">✦ KLIK AMPLOP UNTUK MEMBUKA SURAT ✦</div>
+</div>
+<div class="glow"></div>
+
+<div class="hero">
+<div class="content">
+    <div class="small">22 DESEMBER · HARI IBU</div>
+    <h1>Untuk Ibu,<br><span>Perempuan Terhebat</span></h1>
+    <div class="line"></div>
+    <p>
+        Ada cinta yang tak pernah meminta untuk dibalas.<br>
+        Ada doa yang tak pernah berhenti dipanjatkan.<br>
+        Dan ada seseorang yang rela kehilangan segalanya,<br>
+        hanya agar anaknya tidak kekurangan apa-apa.
+    </p>
+    <button onclick="document.getElementById('kisah').scrollIntoView({behavior:'smooth'})">BACA SURAT UNTUK IBU</button>
+</div>
+</div>
+
+<section id="kisah">
+    <div class="section-title reveal">Bu, Maafkan Anakmu...</div>
+    <div class="photo-frame reveal">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1000" alt="Kenangan seorang ibu dan anak">
+    </div>
+    <div class="poem reveal">
+        <p>Bu, pernahkah Ibu merasa lelah menjadi kuat? Pernahkah Ibu ingin menangis, tetapi memilih tersenyum karena tidak ingin anak-anaknya melihat kesedihan?</p>
+        <p>Aku tahu, ada banyak malam yang Ibu lewati tanpa tidur. Ada banyak keinginan yang Ibu kubur dalam-dalam. Ada banyak luka yang Ibu sembunyikan di balik kata, "Ibu tidak apa-apa."</p>
+        <p>Sementara aku tumbuh dengan segala keinginanku, Ibu justru semakin menua dengan segala pengorbananmu. Aku sibuk mengejar dunia, tanpa sadar waktu terus berjalan dan rambutmu perlahan mulai memutih.</p>
+        <div class="highlight">"Aku takut menjadi dewasa,<br>bukan karena dunia begitu keras,<br>tetapi karena aku sadar,<br>waktu bersama Ibu tidak selamanya."</div>
+        <p>Maaf, Bu... Jika selama ini aku lebih sering membantah daripada mendengar. Lebih sering meminta daripada memberi. Lebih sering membuat Ibu menangis daripada tersenyum.</p>
+        <p>Maaf jika ucapan terima kasihku tidak pernah sebanding dengan jutaan pengorbanan yang telah Ibu berikan. Bahkan seluruh hidupku pun rasanya tidak cukup untuk membayar satu tetes air mata yang pernah jatuh karenaku.</p>
+    </div>
+</section>
+
+<section class="letter">
+    <div class="section-title reveal">Satu Hal yang Ingin Aku Katakan</div>
+    <div class="poem reveal">
+        <p>Bu, jika suatu hari nanti aku berhasil menjadi seseorang, jangan pernah berpikir bahwa itu semata-mata karena hebatnya diriku. Sebab di balik setiap langkah yang berhasil aku tempuh, ada doa Ibu yang diam-diam membuka jalan.</p>
+        <p>Jika nanti aku berdiri di tempat yang tinggi, percayalah, ada tangan Ibu yang telah lebih dahulu mengangkatku dari bawah. Jika nanti aku mengenakan mahkota keberhasilan, sesungguhnya Ibulah yang paling pantas memakainya.</p>
+        <div class="highlight">"Dunia mungkin mengenalku karena keberhasilanku,<br>tetapi aku mengenal diriku karena kasih sayangmu."</div>
+        <p>Aku tidak tahu berapa lama lagi Tuhan mengizinkanku memanggil seseorang dengan sebutan Ibu. Maka selama suara ini masih bisa terdengar, izinkan aku mengucapkan satu hal...</p>
+        <p style="font-size:22px;color:#f2caca;">TERIMA KASIH TELAH MENJADI RUMAH<br>BAGI SESEORANG YANG SERING KALI<br>LUPA JALAN PULANG.</p>
+        <div class="signature">Aku menyayangimu, Bu.</div>
+    </div>
+</section>
+
+<section class="ending">
+    <p class="small reveal">SEBUAH PESAN UNTUK IBU</p>
+    <h2 class="reveal">Jangan Pergi Terlalu Cepat, Bu...</h2>
+    <div class="line reveal"></div>
+    <div class="poem reveal">
+        <p>Sebab aku masih ingin bercerita tentang hariku.<br>Masih ingin mendengar suaramu memanggil namaku.<br>Masih ingin pulang dan menemukanmu di rumah.</p>
+        <p>Aku belum siap jika suatu hari nanti,<br>rumah masih berdiri,<br>tetapi suaramu tak lagi terdengar.</p>
+        <div class="highlight">"Jika Tuhan memberiku seribu kesempatan,<br>aku tetap ingin dilahirkan<br>dari rahim perempuan yang sama."</div>
+        <p>Selamat Hari Ibu.<br>Terima kasih telah menjadi bagian terindah dalam perjalanan hidupku.</p>
+        <div class="signature">Aku mencintaimu, Ibu. ❤️</div>
+    </div>
+</section>
+
+<footer>
+    SELAMAT HARI IBU · 22 DESEMBER 2026
+    <br><br>
+    UNTUK SEMUA IBU YANG CINTANYA TAK PERNAH SELESAI.
+    <br>❤️
+</footer>
+
+<audio id="lagu" loop preload="none"><source src="lagu-hari-ibu.mp3" type="audio/mpeg"></audio>
+<button class="music" onclick="toggleMusic()" id="musicBtn">♫ PUTAR MUSIK</button>
+
+<script>
+const lagu = document.getElementById('lagu');
+const musicBtn = document.getElementById('musicBtn');
+function toggleMusic() {
+    if (lagu.paused) {
+        lagu.play().then(() => { musicBtn.innerHTML = '♫ MUSIK BERPUTAR'; })
+            .catch(() => { musicBtn.innerHTML = 'GAGAL MEMUTAR'; });
+    } else {
+        lagu.pause();
+        musicBtn.innerHTML = '♫ PUTAR MUSIK';
+    }
+}
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+for (let i = 0; i < 25; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petals';
+    petal.innerHTML = '✿';
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (6 + Math.random() * 10) + 's';
+    petal.style.animationDelay = Math.random() * 10 + 's';
+    petal.style.fontSize = (10 + Math.random() * 15) + 'px';
+    document.body.appendChild(petal);
+}
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '♥';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (12 + Math.random() * 18) + 'px';
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 1500);
+let envelopeOpened = false;
+function openEnvelope() {
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+    const screen = document.getElementById('envelopeScreen');
+    screen.classList.add('opening');
+    document.getElementById('envelope').classList.add('open');
+    lagu.volume = 0.45;
+    lagu.play().then(() => { musicBtn.innerHTML = '♫ MUSIK BERPUTAR'; }).catch(() => {});
+    setTimeout(() => {
+        screen.classList.add('hide');
+        document.body.classList.remove('locked');
+    }, 4500);
+}
+</script>
+</body>
+</html>
